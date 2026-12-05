@@ -55,3 +55,22 @@ pre-commit install
 
 `pre-commit install` also installs the pre-push gitleaks hook, which scans
 the commits being pushed.
+
+## Licenses
+
+The files in this repository are under the [BSD 3-Clause license](LICENSE),
+except the dashboards adapted from published dashboards, which keep their
+upstream license:
+
+| Dashboard | Adapted from | License |
+| --- | --- | --- |
+| `OS/Node Exporter Full.json`, `OS/Node Geom Exporter FreeBSD.json` | [rfmoz/grafana-dashboards](https://github.com/rfmoz/grafana-dashboards) | Apache 2.0 |
+| `Applications/Prometheus.json` | [dotdc/grafana-dashboards-kubernetes](https://github.com/dotdc/grafana-dashboards-kubernetes) | Apache 2.0 |
+| `Applications/Tailscale : Overview.json`, `OS/tailscale-overview.json` | tailscale-mixin in [adinhodovic/tailscale-exporter](https://github.com/adinhodovic/tailscale-exporter) | Apache 2.0 |
+| `Hardware/UniFi/` | [unpoller/dashboards](https://github.com/unpoller/dashboards) | MIT |
+| `Applications/Databases/MySQL and MariaDB Workload.json` | [grafana.com dashboard 14621](https://grafana.com/grafana/dashboards/14621), based on [percona/grafana-dashboards](https://github.com/percona/grafana-dashboards) | GNU Affero General Public License 3.0 |
+| `Applications/Mimir : Overview.json` | mimir-mixin in [grafana/mimir](https://github.com/grafana/mimir) (`operations/`) | as stated upstream |
+
+Other dashboards that began as dashboards published on
+[grafana.com](https://grafana.com/grafana/dashboards/) keep the terms their
+authors gave them.
