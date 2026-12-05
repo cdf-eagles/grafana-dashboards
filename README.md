@@ -21,6 +21,7 @@ cannot be saved through the Grafana API; a change is a commit here.
 | --- | --- |
 | `Dashboards/<folder>/…/<name>.json` | a dashboard (`dashboard.grafana.app`) |
 | `Dashboards/<folder>/…/_folder.json` | the folder's UID and title (`folder.grafana.app`) |
+| `LICENSES/` | the license texts of the upstream projects whose dashboards were adapted |
 
 ## Checks
 
@@ -60,17 +61,21 @@ the commits being pushed.
 
 The files in this repository are under the [BSD 3-Clause license](LICENSE),
 except the dashboards adapted from published dashboards, which keep their
-upstream license:
+upstream license. Each was changed for this repository after it was copied;
+its upstream license text, with the upstream copyright notice, is in
+`LICENSES/`:
 
-| Dashboard | Adapted from | License |
-| --- | --- | --- |
-| `OS/Node Exporter Full.json`, `OS/Node Geom Exporter FreeBSD.json` | [rfmoz/grafana-dashboards](https://github.com/rfmoz/grafana-dashboards) | Apache 2.0 |
-| `Applications/Prometheus.json` | [dotdc/grafana-dashboards-kubernetes](https://github.com/dotdc/grafana-dashboards-kubernetes) | Apache 2.0 |
-| `Applications/Tailscale : Overview.json`, `OS/tailscale-overview.json` | tailscale-mixin in [adinhodovic/tailscale-exporter](https://github.com/adinhodovic/tailscale-exporter) | Apache 2.0 |
-| `Hardware/UniFi/` | [unpoller/dashboards](https://github.com/unpoller/dashboards) | MIT |
-| `Applications/Databases/MySQL and MariaDB Workload.json` | [grafana.com dashboard 14621](https://grafana.com/grafana/dashboards/14621), based on [percona/grafana-dashboards](https://github.com/percona/grafana-dashboards) | GNU Affero General Public License 3.0 |
-| `Applications/Mimir : Overview.json` | mimir-mixin in [grafana/mimir](https://github.com/grafana/mimir) (`operations/`) | as stated upstream |
+| Dashboard | Adapted from | License | License text |
+| --- | --- | --- | --- |
+| `OS/Node Exporter Full.json`, `OS/Node Geom Exporter FreeBSD.json` | [rfmoz/grafana-dashboards](https://github.com/rfmoz/grafana-dashboards) | Apache 2.0 | [`LICENSES/rfmoz-grafana-dashboards.txt`](LICENSES/rfmoz-grafana-dashboards.txt) |
+| `Applications/Prometheus.json` | [dotdc/grafana-dashboards-kubernetes](https://github.com/dotdc/grafana-dashboards-kubernetes) | Apache 2.0 | [`LICENSES/dotdc-grafana-dashboards-kubernetes.txt`](LICENSES/dotdc-grafana-dashboards-kubernetes.txt) |
+| `Applications/Tailscale : Overview.json`, `OS/tailscale-overview.json` | tailscale-mixin in [adinhodovic/tailscale-exporter](https://github.com/adinhodovic/tailscale-exporter) | Apache 2.0 | [`LICENSES/adinhodovic-tailscale-exporter.txt`](LICENSES/adinhodovic-tailscale-exporter.txt) |
+| `OS/FreeBSD gstat_exporter.json` | [tykling/gstat_exporter](https://github.com/tykling/gstat_exporter) | BSD 3-Clause | [`LICENSES/tykling-gstat_exporter.txt`](LICENSES/tykling-gstat_exporter.txt) |
+| `Hardware/UniFi/` | [unpoller/dashboards](https://github.com/unpoller/dashboards) | MIT | [`LICENSES/unpoller-dashboards.txt`](LICENSES/unpoller-dashboards.txt) |
+| `Applications/Mimir : Overview.json` | mimir-mixin in [grafana/mimir](https://github.com/grafana/mimir) (`operations/`), which descends from the cortex-mixin in [grafana/cortex-jsonnet](https://github.com/grafana/cortex-jsonnet) | Apache 2.0 | [`LICENSES/grafana-cortex-jsonnet.txt`](LICENSES/grafana-cortex-jsonnet.txt) |
 
-Other dashboards that began as dashboards published on
-[grafana.com](https://grafana.com/grafana/dashboards/) keep the terms their
-authors gave them.
+Every other dashboard was written for this repository and is under the BSD
+3-Clause license. Dashboards copied from
+[grafana.com](https://grafana.com/grafana/dashboards/), whose terms give no
+license to redistribute them, were replaced on 2026-12-05 by dashboards
+written from the metrics and logs this account collects.
