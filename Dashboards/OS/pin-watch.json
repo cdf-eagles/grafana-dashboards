@@ -859,6 +859,29 @@
                     },
                     "refId": "D"
                   }
+                },
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "cei7lwvco16o0b"
+                      },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "editorMode": "code",
+                        "expr": "max by (pin, signal) (pin_watch_security_signal)",
+                        "instant": true,
+                        "range": false,
+                        "legendFormat": "",
+                        "format": "table"
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "E"
+                  }
                 }
               ],
               "queryOptions": {},
@@ -877,7 +900,8 @@
                     "options": {
                       "excludeByName": {
                         "Time": true,
-                        "Value #A": true
+                        "Value #A": true,
+                        "Value #E": true
                       },
                       "indexByName": {
                         "pin": 0,
@@ -886,7 +910,8 @@
                         "source": 3,
                         "Value #B": 4,
                         "Value #C": 5,
-                        "Value #D": 6
+                        "Value #D": 6,
+                        "signal": 7
                       },
                       "renameByName": {
                         "pin": "Pin",
@@ -895,7 +920,8 @@
                         "source": "Source",
                         "Value #B": "Behind",
                         "Value #C": "Running",
-                        "Value #D": "Lookup"
+                        "Value #D": "Lookup",
+                        "signal": "Security signal"
                       }
                     }
                   }
@@ -903,7 +929,7 @@
               ]
             }
           },
-          "description": "Every pin in the manifest (rendered from the repository's own variables and collections/requirements.yml). Behind counts newer upstream releases or cycles; Running compares what Prometheus sees running (podman_container_info, or the pin's own metric) with the pin, blank when nothing of it was seen; Lookup is blank for an unwatched pin.",
+          "description": "Every pin in the manifest (rendered from the repository's own variables and collections/requirements.yml). Behind counts newer upstream releases or cycles; Running compares what Prometheus sees running (podman_container_info, or the pin's own metric) with the pin, blank when nothing of it was seen; Lookup is blank for an unwatched pin. Security signal names the source pin-watch reads for security fixes (advisories:<repository>, osv-feed:<host>, changelog, or eol), none in red for a watched pin with no such source (the manifest records why), and unwatched for a pin with no public upstream (item 681).",
           "id": 8,
           "links": [],
           "title": "All pins",
@@ -1036,6 +1062,40 @@
                         "value": {
                           "mode": "thresholds"
                         }
+                      },
+                      {
+                        "id": "custom.cellOptions",
+                        "value": {
+                          "type": "color-text"
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byName",
+                      "options": "Security signal"
+                    },
+                    "properties": [
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "type": "value",
+                            "options": {
+                              "none": {
+                                "text": "none",
+                                "color": "red",
+                                "index": 0
+                              },
+                              "unwatched": {
+                                "text": "unwatched",
+                                "color": "text",
+                                "index": 1
+                              }
+                            }
+                          }
+                        ]
                       },
                       {
                         "id": "custom.cellOptions",
