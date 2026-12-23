@@ -4,7 +4,7 @@
 # document-start are off.
 extends: default
 
-# The local virtualenv the README creates is not ours to lint.
+# The local virtualenv CONTRIBUTING.md creates is not ours to lint.
 ignore-from-file: .gitignore
 
 rules:
