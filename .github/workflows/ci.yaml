@@ -20,11 +20,13 @@ env:
   GITLEAKS_VERSION: 8.30.1
   GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
   PYTHON_VERSION: "3.13.18"
+  # pip skips packages less than seven days old; pre-commit's pip reads this too.
+  PIP_UPLOADED_PRIOR_TO: P7D
 
 jobs:
   ci:
     name: CI
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
       - name: Check out the full history
@@ -97,4 +99,4 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: cdf-eagles/.github/.github/workflows/tool-drift.yaml@a3ceea039aa09885488009ee39ac07d9e7cfdefe  # v1.1.1
+    uses: cdf-eagles/.github/.github/workflows/tool-drift.yaml@8681888d92e95143f51145cb184dcff88c044bc5  # v1.1.3
