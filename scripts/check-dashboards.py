@@ -18,6 +18,8 @@ without an error:
 6. spec.title is a non-empty string.
 7. Every directory under Dashboards/ holds a _folder.json, as Grafana writes
    one for every folder it creates.
+8. Each path holds only ASCII letters, digits, spaces, and / _ . -, and no
+   file or directory name starts with a dot. Grafana ignores any other path.
 
 JSON formatting is not checked: Grafana writes its own. Standard library
 only; needs git and Python 3.9 or later.
@@ -31,6 +33,7 @@ import sys
 
 ROOT = "Dashboards"
 FOLDER_FILE = "_folder.json"
+SAFE_PATH = re.compile(r"[a-zA-Z0-9 /_.-]+")
 VERSION = r"v[0-9]+(?:(?:alpha|beta)[0-9]+)?"
 KINDS = {
     "Dashboard": re.compile(r"dashboard\.grafana\.app/" + VERSION + r"\Z"),
@@ -71,6 +74,12 @@ def main():
         if directory != ROOT:
             directories.add(directory)
         base = os.path.basename(path)
+
+        # 8. A path Grafana accepts.
+        if not SAFE_PATH.fullmatch(path):
+            fail(path + ": holds a character Grafana does not accept in a path")
+        if any(part.startswith(".") for part in path.split("/")):
+            fail(path + ": a file or directory name starts with a dot")
 
         # 2. The file types Grafana is given.
         if base == "README.md":
