@@ -28,9 +28,8 @@ notices.
 | --- | --- | --- | --- |
 | `OS/Node Exporter Full.json`, `OS/Node Geom Exporter FreeBSD.json` | [rfmoz/grafana-dashboards](https://github.com/rfmoz/grafana-dashboards) | Apache 2.0 | [`LICENSES/rfmoz-grafana-dashboards.txt`](LICENSES/rfmoz-grafana-dashboards.txt) |
 | `Applications/Prometheus.json` | [dotdc/grafana-dashboards-kubernetes](https://github.com/dotdc/grafana-dashboards-kubernetes) | Apache 2.0 | [`LICENSES/dotdc-grafana-dashboards-kubernetes.txt`](LICENSES/dotdc-grafana-dashboards-kubernetes.txt) |
-| `Applications/Tailscale : Overview.json`, `OS/tailscale-overview.json` | tailscale-mixin in [adinhodovic/tailscale-exporter](https://github.com/adinhodovic/tailscale-exporter) | Apache 2.0 | [`LICENSES/adinhodovic-tailscale-exporter.txt`](LICENSES/adinhodovic-tailscale-exporter.txt) |
+| `OS/tailscale-overview.json` | tailscale-mixin in [adinhodovic/tailscale-exporter](https://github.com/adinhodovic/tailscale-exporter) | Apache 2.0 | [`LICENSES/adinhodovic-tailscale-exporter.txt`](LICENSES/adinhodovic-tailscale-exporter.txt) |
 | `OS/FreeBSD gstat_exporter.json` | [tykling/gstat_exporter](https://github.com/tykling/gstat_exporter) | BSD 3-Clause | [`LICENSES/tykling-gstat_exporter.txt`](LICENSES/tykling-gstat_exporter.txt) |
 | `Hardware/UniFi/` | [unpoller/dashboards](https://github.com/unpoller/dashboards) | MIT | [`LICENSES/unpoller-dashboards.txt`](LICENSES/unpoller-dashboards.txt) |
-| `Applications/Mimir : Overview.json` | mimir-mixin in [grafana/mimir](https://github.com/grafana/mimir) (`operations/`), which descends from the cortex-mixin in [grafana/cortex-jsonnet](https://github.com/grafana/cortex-jsonnet) | Apache 2.0 | [`LICENSES/grafana-cortex-jsonnet.txt`](LICENSES/grafana-cortex-jsonnet.txt) |
 
 Every other dashboard was written for this repository.

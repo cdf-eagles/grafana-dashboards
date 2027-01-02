@@ -17,9 +17,11 @@ text to `LICENSES/` and a row to the [README's table](README.md#licenses).
 | `Dashboards/<folder>/…/_folder.json` | The folder's unique identifier and title (`folder.grafana.app`); every directory needs one |
 | `LICENSES/` | License texts of the adapted dashboards |
 
-Under `Dashboards/`, only `.json` and `README.md` files are allowed. Each `.json`
-file needs a `spec.title` and a `metadata.name` that no other dashboard, or no
-other folder, uses.
+Under `Dashboards/`, only `.json` and `README.md` files are allowed. File and
+directory names may hold only letters, digits, spaces, `_`, `.`, and `-`, and may
+not start with a dot: Grafana ignores any other path. Each `.json` file needs a
+`spec.title` and a `metadata.name` that no other dashboard, or no other folder,
+uses.
 
 ## Checks
 
